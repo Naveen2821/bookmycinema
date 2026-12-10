@@ -1,16 +1,67 @@
-# React + Vite
+# 🎬 BookMyCinema
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**BookMyCinema** is a full-stack movie, concert, and live event ticket booking web application built with **React (Vite)**, **Tailwind CSS**, **Supabase**, and **Razorpay**. It features Google OAuth & Email/Password authentication, an interactive symmetrical stadium auditorium seat map with tiered pricing, real-time cross-device seat locking, Split-Pay group lobbies, Razorpay & UPI QR payments, and rotating anti-scalper M-Ticket QR passes.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Key Features
 
-## React Compiler
+- **Real User Authentication (Supabase Auth):**
+  - Sign in with **Google OAuth** or **Email & Password**.
+  - Per-user M-Ticket isolation (`My Tickets` displays only the signed-in user's passes).
+- **Interactive Stadium Auditorium Seat Map:**
+  - Symmetrical stadium seating with center aisle and tiered pricing:
+    - **₹440 RECLINER** (Rows `A`–`B`)
+    - **₹320 PRIME** (Rows `C`–`E`)
+    - **₹200 CLASSIC** (Rows `F`–`H`, tapered toward the screen)
+  - Real-time status indicators: **Available**, **Selected**, **Your Seat**, **Held**, and **Sold**.
+- **Real-Time Multi-Device Seat Locking (Supabase Realtime):**
+  - Instant seat synchronization across browsers and devices using PostgreSQL logical replication (`supabase_realtime`) backed by a `UNIQUE (movie_id, seat_number)` database constraint to prevent double-booking.
+- **Split-Pay Group Lobbies:**
+  - Temporarily hold multiple seats under a shareable lobby code (`BMC-XXXX`) so friends can sign in and pay for their individual seats.
+- **Integrated Payments (Razorpay & UPI QR):**
+  - **Razorpay Checkout** (`INR`) with prefilled user details and `payment_id` transaction tracking.
+  - **Dynamic Scan & Pay UPI QR Code** that auto-calculates the exact selected seat total for GPay, PhonePe, and Paytm.
+- **Anti-Scalper M-Tickets:**
+  - Digital passes featuring dynamic QR codes that rotate every 15 seconds.
+- **Multi-City & Category Filtering:**
+  - Browse across cities, filter by **Movies**, **Concerts**, and **Live Shows**, search by title/venue/genre, and explore the **Cinema Directory**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | React 18, Vite, Tailwind CSS, Lucide Icons |
+| **Authentication** | Supabase Auth (Google OAuth + Email/Password) |
+| **Database & Realtime** | Supabase PostgreSQL, Row Level Security (RLS), Realtime Subscriptions |
+| **Payments** | Razorpay Checkout SDK (Test Mode), `qrcode.react` (UPI QR & M-Ticket QR) |
+| **Deployment** | Vercel / GitHub |
+
+---
+
+## 📁 Project Structure
+
+```text
+bookmycinema/
+├── index.html
+├── package.json
+├── .env                          # Environment variables (excluded from Git)
+└── src/
+    ├── main.jsx
+    ├── App.jsx                   # Root layout, auth state, filtering & modals
+    ├── lib/
+    │   └── supabase.js           # Supabase client initialization
+    ├── data/
+    │   └── fallbackEvents.js     # Curated catalog of 24 movies & live events
+    └── components/
+        ├── Navbar.jsx            # Search bar, city picker, My Tickets & user profile
+        ├── CategoryStrip.jsx     # Category filter pills
+        ├── EventCard.jsx         # Movie & concert poster cards
+        ├── CinemaDirectory.jsx   # Theatre & venue directory
+        ├── SeatBookingModal.jsx  # Auditorium seat matrix, UPI QR, Razorpay & Split-Pay
+        ├── LoginModal.jsx        # Google OAuth & Email Sign In / Sign Up modal
+        ├── MyTicketsModal.jsx    # Private M-Ticket wallet with rotating QR codes
+        ├── CityPickerModal.jsx   # City selection modal
+        └── Footer.jsx            # App footer & quick links
