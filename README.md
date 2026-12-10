@@ -43,11 +43,10 @@
 
 | Role | Name | Contributions |
 | :--- | :--- | :--- |
-| **Team Lead** | **Naveen** (K Naveen Nayak) | Full-Stack Architecture, Supabase Auth & Realtime Seat Sync, Razorpay & UPI Payment Integration, Vercel Deployment |
-| **Co-Lead** | **Manoj** | Interactive Stadium Auditorium Seat Matrix, Tiered Pricing Logic & Split-Pay Group Lobbies |
-| **Team Member** | **Sanketh** | Authentication UI (`LoginModal`), Navigation Bar & City Picker |
-| **Team Member** | **Rohini** | Event Catalog, Cinema Directory, Anti-Scalper Rotating QR M-Ticket Wallet & Testing |
-
+| **Team Lead** | [**Naveen**](https://github.com/Naveen2821) (K Naveen Nayak) | Full-Stack Architecture, Supabase Auth & Realtime Seat Sync, Razorpay & UPI Payment Integration, Vercel Deployment |
+| **Co-Lead** | [**Manoj**](https://github.com/Manoj-LE) | Interactive Stadium Auditorium Seat Matrix, Tiered Pricing Logic & Split-Pay Group Lobbies |
+| **Team Member** | [**Sanketh**](https://github.com/sanketh-46) | Authentication UI (`LoginModal`), Navigation Bar & City Picker |
+| **Team Member** | [**Rohini**](https://github.com/rohinigogula149-byte) | Event Catalog, Cinema Directory, Anti-Scalper Rotating QR M-Ticket Wallet & Testing |
 ---
 
 ## 📁 Project Structure
