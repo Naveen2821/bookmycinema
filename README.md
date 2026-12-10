@@ -37,7 +37,7 @@
 | **Authentication** | Supabase Auth (Google OAuth + Email/Password) |
 | **Database & Realtime** | Supabase PostgreSQL, Row Level Security (RLS), Realtime Subscriptions |
 | **Payments** | Razorpay Checkout SDK (Test Mode), `qrcode.react` (UPI QR & M-Ticket QR) |
-| **Deployment** | Vercel / GitHub |
+| **Deployment** | Vercel & GitHub |
 
 ---
 
