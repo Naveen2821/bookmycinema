@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --bms-crimson: #F84464;
+  --bms-crimson-hover: #E53955;
+  --bms-navy: #1F2533;
+  --bms-navy-light: #2B3147;
+  --bms-slate-dark: #333545;
+  --bms-bg: #F5F5F5;
+  --bms-ink: #1A1A1A;
+  --bms-muted: #666666;
+}
+
+body {
+  background-color: var(--bms-bg);
+  color: var(--bms-ink);
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
