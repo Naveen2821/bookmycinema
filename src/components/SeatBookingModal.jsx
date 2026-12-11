@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Users, Clock, CheckCircle2, Share2, X, RotateCcw, ShieldCheck, Lock, LogIn, CreditCard, QrCode
 } from 'lucide-react';
@@ -266,7 +266,7 @@ export default function SeatBookingModal({
   }
 
   async function launchRazorpayCheckout({ amountInRupees, description, onPaymentSuccess }) {
-    const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID;
+    const razorpayKey = (import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_UAGQxCGRA4IuGT');
     if (!razorpayKey) {
       setStatusBanner({
         type: 'error',
